@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>スマホWeb工房 | スマホだけで、ここまでできる。</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            background-color: #f8fafc;
+        }
+
+        /* プレミアム・メッシュグラデーション背景 */
+        .mesh-gradient {
+            background-color: #f0f7ff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(214,100%,95%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(190,100%,95%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(210,100%,98%,1) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(215,100%,96%,1) 0, transparent 50%);
+        }
+
+        /* ふわっと浮き上がるアニメーション */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 高級感を出すグラスモーフィズム */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ボタンがキラリと光るシマーエフェクト */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-150%) rotate(45deg); }
+            20%, 100% { transform: translateX(150%) rotate(45deg); }
+        }
+
+        /* 浮遊アニメーション */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .line-height-loose { line-height: 1.9; }
+
+        /* スマホ画面内のタッチエフェクト */
+        .touch-ring {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            border-radius: 50%;
+            animation: ring-expand 2s infinite;
+        }
+        @keyframes ring-expand {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- 1. ファーストビュー -->
+    <header class="mesh-gradient relative overflow-hidden pt-16 pb-24 px-6">
+        <div class="max-w-screen-md mx-auto text-center relative z-10">
+            <div class="inline-block bg-white/60 backdrop-blur-md px-4 py-1 rounded-full text-blue-600 font-bold text-sm mb-6 border border-blue-100 shadow-sm fade-in">
+                ホームページも採用も。
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-tight text-slate-900 leading-tight fade-in">
+                スマホだけで、<br>ここまでできる。
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-12 line-height-loose font-medium fade-in">
+                パソコンが苦手でも大丈夫。<br>
+                触って、使って、見せられる。<br>
+                そのまま仕事に使えるスマホ工房です。
+            </p>
+
+            <div class="flex flex-col gap-5 mb-16 px-2 max-w-sm mx-auto fade-in">
+                <!-- 直接リンク（aタグ）に変更 -->
+                <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="btn-shimmer bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold py-6 px-8 rounded-2xl text-xl shadow-xl shadow-blue-200 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                    今すぐ触ってみる
+                </a>
+                <a href="https://spc-jp.github.io/sumaho-saiyo-koubo/" target="_blank" class="bg-white/80 backdrop-blur-sm text-blue-600 border-2 border-blue-100 font-bold py-5 px-8 rounded-2xl text-lg hover:bg-white hover:border-blue-400 text-center transition-all duration-300 shadow-sm">
+                    採用サイトも作ってみる
+                </a>
+            </div>
+
+            <!-- スマホ画面モックアップ (ここ自体もリンクにする) -->
+            <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="block relative mx-auto w-72 h-[520px] bg-slate-900 rounded-[3.5rem] border-[10px] border-slate-800 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.2)] overflow-hidden floating group">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-slate-800 rounded-b-2xl z-20"></div>
+                
+                <div class="w-full h-full bg-slate-50 flex flex-col pt-10">
+                    <!-- ミニサイトデザイン -->
+                    <div class="bg-white px-4 py-3 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-blue-600 rounded-md flex items-center justify-center">
+                                <i class="fa-solid fa-hammer text-white text-[12px]"></i>
+                            </div>
+                            <span class="text-[11px] font-bold">山田工務店</span>
+                        </div>
+                        <i class="fa-solid fa-bars text-slate-300 text-xs"></i>
+                    </div>
+                    
+                    <div class="h-36 bg-gradient-to-tr from-blue-500 to-cyan-400 relative flex items-center justify-center">
+                        <div class="text-center text-white p-4">
+                            <p class="text-[12px] font-bold leading-tight">100年続く安心を<br>スマホで届ける。</p>
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-black/40 text-[9px] text-white px-2 py-1 rounded-md backdrop-blur-md">
+                            <i class="fa-solid fa-image mr-1"></i>写真
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                                <div class="w-full h-1.5 bg-blue-100 rounded mb-2"></div>
+                                <div class="w-2/3 h-1 bg-slate-100 rounded"></div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                                <div class="w-full h-1.5 bg-blue-100 rounded mb-2"></div>
+                                <div class="w-2/3 h-1 bg-slate-100 rounded"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative mt-2">
+                            <div class="w-full h-10 bg-blue-600 rounded-lg shadow-lg shadow-blue-100 flex items-center justify-center text-xs text-white font-bold group-hover:bg-blue-700 transition">
+                                タップしてデモ体験
+                            </div>
+                            <!-- タッチエフェクト -->
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 touch-ring"></div>
+                            <div class="absolute -bottom-1 -right-2 text-blue-500 scale-125">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto bg-white border-t border-slate-100 h-12 flex items-center justify-around">
+                        <i class="fa-solid fa-pen-to-square text-blue-600"></i>
+                        <i class="fa-solid fa-eye text-slate-200"></i>
+                        <i class="fa-solid fa-share-nodes text-slate-200"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 安心バッジ -->
+            <div class="flex justify-center flex-wrap gap-4 text-sm mt-12 fade-in">
+                <span class="glass-card px-5 py-2.5 rounded-full shadow-sm text-slate-600 font-bold flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> インストール不要
+                </span>
+                <span class="glass-card px-5 py-2.5 rounded-full shadow-sm text-slate-600 font-bold flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> 専門知識不要
+                </span>
+                <span class="glass-card px-5 py-2.5 rounded-full shadow-sm text-slate-600 font-bold flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span> スマホで完結
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 3ステップ -->
+    <section class="py-24 px-6 relative bg-white">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 fade-in">
+                3分でできる、<br class="md:hidden text-slate-400">かんたん3ステップ
+            </h2>
+            <div class="grid gap-10">
+                <div class="group relative p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col md:flex-row gap-8 items-center fade-in">
+                    <div class="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-400 text-white rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg rotate-3 group-hover:rotate-0 transition-transform duration-300">1</div>
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold mb-3">業種テンプレを選ぶ</h3>
+                        <p class="text-slate-600 line-height-loose">あなたのお仕事に最適な「型」を用意しました。デザインで迷う時間はもう必要ありません。</p>
+                    </div>
+                </div>
+                <div class="group relative p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col md:flex-row gap-8 items-center fade-in">
+                    <div class="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-400 text-white rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg -rotate-3 group-hover:rotate-0 transition-transform duration-300">2</div>
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold mb-3">文字と写真を入れる</h3>
+                        <p class="text-slate-600 line-height-loose">使い慣れたスマホで、メッセージを送るように入力するだけ。写真はそのまま撮影してアップ。</p>
+                    </div>
+                </div>
+                <div class="group relative p-8 bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50 flex flex-col md:flex-row gap-8 items-center fade-in">
+                    <div class="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-blue-600 to-blue-400 text-white rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg rotate-3 group-hover:rotate-0 transition-transform duration-300">3</div>
+                    <div class="text-center md:text-left">
+                        <h3 class="text-2xl font-bold mb-3">そのまま見せて・公開</h3>
+                        <p class="text-slate-600 line-height-loose">完成したその瞬間から、世界中へ公開。QRコードでお客様にすぐ見せることも可能です。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. サービス紹介 (リンク強化) -->
+    <section class="py-24 px-6 bg-slate-900 text-white">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 fade-in">作れるのは、2種類</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Web工房 -->
+                <div class="group bg-slate-800 p-10 rounded-[2.5rem] border border-slate-700 hover:border-blue-500 transition duration-500 fade-in flex flex-col">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-900/40">
+                        <i class="fa-solid fa-shop text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">スマホWeb工房</h3>
+                    <p class="text-blue-400 text-sm mb-8 font-bold tracking-widest uppercase">Business Profile</p>
+                    <ul class="space-y-4 mb-10 text-slate-300 font-medium">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i>強みが伝わる構成</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i>実績が見やすい写真枠</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i>LINE・電話ボタン</li>
+                    </ul>
+                    <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="mt-auto w-full py-4 bg-slate-700 hover:bg-blue-600 rounded-2xl font-bold text-center transition duration-300">デモを見る</a>
+                </div>
+                <!-- 採用工房 -->
+                <div class="group bg-slate-800 p-10 rounded-[2.5rem] border border-slate-700 hover:border-orange-500 transition duration-500 fade-in flex flex-col">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-orange-900/40">
+                        <i class="fa-solid fa-user-plus text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">スマホ採用工房</h3>
+                    <p class="text-orange-400 text-sm mb-8 font-bold tracking-widest uppercase">Recruitment Page</p>
+                    <ul class="space-y-4 mb-10 text-slate-300 font-medium">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-500"></i>社長・社員の声</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-500"></i>働く環境をビジュアル化</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-orange-500"></i>応募しやすいフォーム</li>
+                    </ul>
+                    <a href="https://spc-jp.github.io/sumaho-saiyo-koubo/" target="_blank" class="mt-auto w-full py-4 bg-slate-700 hover:bg-orange-500 rounded-2xl font-bold text-center transition duration-300">デモを見る</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. デモ (高級な背景演出 + リンク追加) -->
+    <section class="py-28 px-6 relative bg-white overflow-hidden">
+        <!-- バックグラウンド・デコレーション -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+
+        <div class="max-w-screen-md mx-auto text-center relative z-10">
+            <h2 class="text-3xl font-bold mb-10 fade-in tracking-tight">スマホで、その場デモ。</h2>
+            <div class="glass-card p-10 rounded-[3rem] shadow-2xl shadow-blue-100/50 mb-16 fade-in border border-white">
+                <p class="text-2xl font-bold text-blue-600 mb-6 tracking-tighter">「最近、これ作ったんですよ」</p>
+                <p class="text-lg text-slate-600 leading-relaxed font-medium">
+                    そう言ってスマホを見せるだけ。<br>
+                    ホームページも採用も、その場でデモできます。<br>
+                    知り合いに、お客様に。あなたの仕事を見せましょう。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in">
+                <!-- 各ステップをリンクカード化 -->
+                <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="p-8 bg-white rounded-3xl border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-qrcode text-blue-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-3 text-lg">QRで見せる</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">その場ですぐにアクセス。名刺代わりになります。</p>
+                </a>
+                <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="p-8 bg-white rounded-3xl border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-wand-magic-sparkles text-blue-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-3 text-lg">一瞬で切替</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">複数のパターンをサッと切り替えて選んでもらう。</p>
+                </a>
+                <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="p-8 bg-white rounded-3xl border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-rocket text-blue-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-3 text-lg">そのまま本番へ</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">気に入ったらそのまま公開。スピード感が違います。</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 最後のCTA (最大級の強調) -->
+    <section class="py-32 px-6 mesh-gradient">
+        <div class="max-w-screen-md mx-auto text-center">
+            <h2 class="text-4xl font-extrabold mb-12 fade-in tracking-tight">まずは、触ってみてください</h2>
+            
+            <div class="flex flex-col gap-5 max-w-sm mx-auto mb-20 fade-in">
+                <a href="https://spc-jp.github.io/sumaho-web-koubo/" target="_blank" class="btn-shimmer bg-gradient-to-r from-blue-700 to-blue-500 text-white font-bold py-7 px-8 rounded-[2rem] text-2xl shadow-2xl shadow-blue-200 hover:-translate-y-1 transition duration-300 text-center">
+                    今すぐ無料で体験
+                </a>
+                <a href="https://spc-jp.github.io/sumaho-saiyo-koubo/" target="_blank" class="bg-white text-blue-600 border-2 border-blue-200 font-bold py-5 px-8 rounded-[2rem] text-lg hover:border-blue-500 text-center transition duration-300 shadow-sm">
+                    採用ページも体験する
+                </a>
+            </div>
+
+            <div class="text-slate-400 text-sm font-medium tracking-widest fade-in">
+                TEST VERSION (BETA) &copy; 2026 SPC
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll Animations -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
